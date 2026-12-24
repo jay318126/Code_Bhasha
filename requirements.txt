@@ -1,0 +1,19 @@
+# ---- Day 1 ----
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+streamlit>=1.40
+requests>=2.32
+pydantic>=2.8
+python-dotenv>=1.0   # loads GROQ_API_KEY from .env
+psutil>=6.0          # [DAY3-SBX] now REQUIRED: the sandbox uses it to watch memory
+
+numpy>=1.26          # [DAY4-RAG] vectors
+faiss-cpu>=1.8       # [DAY4-RAG] IndexFlatIP search. If it fails to install, delete this line: the code falls back to numpy
+
+# ---- Optional ----
+# sentence-transformers   # [DAY4-RAG] BGE-M3 without Ollama (heavy: torch + ~2 GB model)
+
+# ---- Later (voice features, not needed yet) ----
+# python-multipart        # speech-to-text upload endpoint
+# edge-tts                # text-to-speech (online)
+# faster-whisper          # speech-to-text (offline)

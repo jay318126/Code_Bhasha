@@ -1,0 +1,1056 @@
+[
+ {
+  "id": "variable",
+  "term": "variable",
+  "category": "basics",
+  "definition_en": "A named place in memory that stores a value which can change, such as age = 20.",
+  "triggers": [
+   "(?m)^\\s*\\w+\\s*=[^=]",
+   "\\b(int|float|double|char|String)\\s+\\w+\\s*="
+  ],
+  "explanation_ta": "மாறி என்பது தரவை (data) சேமித்து வைக்கும் பெயரிடப்பட்ட இடம். எடுத்துக்காட்டு: age = 20 என்றால் age என்ற பெயரில் 20 சேமிக்கப்படும்.",
+  "explanation_hi": "वेरिएबल डेटा को रखने वाला एक नाम दिया हुआ डिब्बा है। जैसे age = 20 लिखने पर age नाम के डिब्बे में 20 रखा जाता है।",
+  "explanation_te": "వేరియబుల్ అంటే డేటాను దాచుకునే పేరు పెట్టిన డబ్బా లాంటిది. ఉదాహరణకు age = 20 అంటే age అనే పేరుతో 20 నిల్వ అవుతుంది.",
+  "reviewed": false,
+  "trigger_weight": 0.5
+ },
+ {
+  "id": "data_type",
+  "term": "data type",
+  "category": "basics",
+  "definition_en": "The kind of value stored: int (whole number), float (decimal), str (text), bool (True/False).",
+  "triggers": [
+   "\\bint\\b|\\bfloat\\b|\\bdouble\\b|\\bString\\b|\\bstr\\b"
+  ],
+  "explanation_ta": "தரவு வகை (data type) என்பது ஒரு மதிப்பு எந்த வகை என்பதைச் சொல்லும்: int முழு எண், float தசம எண், str எழுத்துகள், bool உண்மை/பொய்.",
+  "explanation_hi": "डेटा टाइप बताता है कि मान किस तरह का है: int पूर्ण संख्या, float दशमलव संख्या, str अक्षर, bool सही/गलत।",
+  "explanation_te": "డేటా టైప్ అంటే విలువ ఏ రకమో చెప్పేది: int పూర్ణ సంఖ్య, float దశాంశ సంఖ్య, str అక్షరాలు, bool నిజం/అబద్ధం.",
+  "reviewed": false,
+  "trigger_weight": 0.5
+ },
+ {
+  "id": "string",
+  "term": "string",
+  "category": "basics",
+  "definition_en": "A sequence of characters written inside quotes, such as 'Hello'.",
+  "triggers": [
+   "\\bString\\b|\\bstr\\b|\\.split\\("
+  ],
+  "explanation_ta": "string என்பது எழுத்துகளின் வரிசை, மேற்கோள் குறிகளுக்குள் எழுதப்படும். எ.கா. \"Hello\".",
+  "explanation_hi": "string अक्षरों का क्रम है जिसे कोट्स के अंदर लिखा जाता है, जैसे \"Hello\"।",
+  "explanation_te": "string అంటే అక్షరాల వరుస, కొటేషన్ల లోపల రాస్తారు. ఉదా: \"Hello\".",
+  "reviewed": false,
+  "trigger_weight": 0.5
+ },
+ {
+  "id": "list",
+  "term": "list",
+  "category": "data_structures",
+  "definition_en": "An ordered, changeable collection of items in square brackets, such as [4, 9, 2]. Indexing starts at 0.",
+  "triggers": [
+   "=\\s*\\[[^\\]]*\\]|\\.append\\("
+  ],
+  "explanation_ta": "list என்பது பல மதிப்புகளை ஒரே பெயரில் வரிசையாகச் சேமிக்கும் அமைப்பு. எ.கா. nums = [4, 9, 2]. index 0 முதல் தொடங்கும்.",
+  "explanation_hi": "list कई मानों को एक ही नाम में क्रम से रखने की संरचना है। जैसे nums = [4, 9, 2]। index 0 से शुरू होता है।",
+  "explanation_te": "list అంటే చాలా విలువలను ఒకే పేరుతో వరుసగా నిల్వ చేసే నిర్మాణం. ఉదా: nums = [4, 9, 2]. index 0 నుండి మొదలవుతుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "dictionary",
+  "term": "dictionary",
+  "category": "data_structures",
+  "definition_en": "A collection of key-value pairs; the key is used to look up its value instantly, such as {'a': 1}.",
+  "triggers": [
+   "\\{\\s*\\}|\\{[^{}]*:[^{}]*\\}|\\.get\\(|\\bdict\\b|\\bHashMap\\b"
+  ],
+  "explanation_ta": "dictionary என்பது key மற்றும் value ஜோடிகளாகத் தரவைச் சேமிக்கும். key மூலம் value-ஐ உடனே எடுக்கலாம். எ.கா. {\"a\": 1}.",
+  "explanation_hi": "dictionary डेटा को key और value की जोड़ी में रखती है। key से value तुरंत मिल जाती है। जैसे {\"a\": 1}।",
+  "explanation_te": "dictionary డేటాను key, value జతలుగా నిల్వ చేస్తుంది. key ద్వారా value ని వెంటనే పొందవచ్చు. ఉదా: {\"a\": 1}.",
+  "reviewed": false
+ },
+ {
+  "id": "if_statement",
+  "term": "if statement",
+  "category": "control",
+  "definition_en": "Runs a block of code only when a condition is true; otherwise the else block can run.",
+  "triggers": [
+   "\\bif\\b"
+  ],
+  "explanation_ta": "if என்பது ஒரு நிபந்தனை உண்மையாக இருந்தால் மட்டும் குறிப்பிட்ட குறியீட்டை இயக்கும். இல்லையெனில் else பகுதி இயங்கும்.",
+  "explanation_hi": "if तभी कोड चलाता है जब शर्त सही हो। शर्त गलत हो तो else वाला हिस्सा चलता है।",
+  "explanation_te": "if అనేది షరతు నిజమైతేనే కోడ్‌ను నడిపిస్తుంది. లేకపోతే else భాగం నడుస్తుంది.",
+  "reviewed": false,
+  "trigger_weight": 0.7
+ },
+ {
+  "id": "loop",
+  "term": "loop",
+  "category": "control",
+  "definition_en": "A structure that repeats a block of code many times, so it need not be written again and again.",
+  "triggers": [
+   "\\bfor\\b|\\bwhile\\b"
+  ],
+  "explanation_ta": "loop என்பது ஒரே குறியீட்டை பலமுறை திரும்பத் திரும்ப இயக்கும் அமைப்பு, அதனால் மீண்டும் மீண்டும் எழுத வேண்டியதில்லை.",
+  "explanation_hi": "loop एक ही कोड को बार-बार चलाता है, इसलिए उसे बार-बार लिखना नहीं पड़ता।",
+  "explanation_te": "loop అంటే ఒకే కోడ్‌ను మళ్లీ మళ్లీ నడిపేది, కాబట్టి మళ్లీ మళ్లీ రాయాల్సిన అవసరం లేదు.",
+  "reviewed": false
+ },
+ {
+  "id": "for_loop",
+  "term": "for loop",
+  "category": "control",
+  "definition_en": "Repeats once for each item in a sequence or for a counted range, e.g. for i in range(3).",
+  "triggers": [
+   "\\bfor\\b"
+  ],
+  "explanation_ta": "for loop ஒரு வரிசையில் உள்ள ஒவ்வொரு மதிப்பிற்கும் ஒருமுறை இயங்கும். எ.கா. for i in range(3) மூன்று முறை ஓடும்.",
+  "explanation_hi": "for loop किसी क्रम के हर मान के लिए एक बार चलता है। जैसे for i in range(3) तीन बार चलता है।",
+  "explanation_te": "for loop వరుసలోని ప్రతి విలువకు ఒకసారి నడుస్తుంది. ఉదా: for i in range(3) మూడు సార్లు నడుస్తుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "while_loop",
+  "term": "while loop",
+  "category": "control",
+  "definition_en": "Repeats as long as its condition stays true; the condition is checked before every round.",
+  "triggers": [
+   "\\bwhile\\b"
+  ],
+  "explanation_ta": "while loop நிபந்தனை உண்மையாக இருக்கும் வரை திரும்பத் திரும்ப ஓடும். நிபந்தனை பொய்யானதும் நிற்கும்.",
+  "explanation_hi": "while loop तब तक चलता रहता है जब तक शर्त सही रहती है। शर्त गलत होते ही रुक जाता है।",
+  "explanation_te": "while loop షరతు నిజంగా ఉన్నంత వరకు మళ్లీ మళ్లీ నడుస్తుంది. షరతు తప్పు అయ్యాక ఆగుతుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "infinite_loop",
+  "term": "infinite loop",
+  "category": "pitfall",
+  "definition_en": "A loop that never ends, usually because its condition never becomes false (for example the counter is never updated). Pitfall.",
+  "triggers": [
+   "while\\s*\\(?\\s*(True|true|1)\\s*\\)?"
+  ],
+  "explanation_ta": "infinite loop என்பது நிற்காமல் ஓடும் loop. loop-க்குள் மதிப்பை மாற்றாவிட்டால் (எ.கா. i += 1 மறந்தால்) நிபந்தனை எப்போதும் உண்மையாகவே இருக்கும்.",
+  "explanation_hi": "infinite loop कभी खत्म नहीं होता। अगर loop के अंदर मान नहीं बदला (जैसे i += 1 भूल गए) तो शर्त हमेशा सही रहती है।",
+  "explanation_te": "infinite loop ఎప్పటికీ ఆగదు. loop లోపల విలువ మార్చకపోతే (ఉదా: i += 1 మరచిపోతే) షరతు ఎప్పుడూ నిజంగానే ఉంటుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "off_by_one",
+  "term": "off-by-one error",
+  "category": "pitfall",
+  "definition_en": "A loop or index that is one step too many or too few, such as range(len(a) + 1) or i <= a.length. Pitfall.",
+  "triggers": [
+   "range\\(\\s*len\\([^)]*\\)\\s*\\+\\s*1\\s*\\)|<=\\s*\\w+\\.length|<=\\s*\\w+\\.size\\(\\)"
+  ],
+  "explanation_ta": "off-by-one பிழை என்பது loop ஒரு முறை அதிகமாக அல்லது குறைவாக ஓடுவது. எ.கா. range(len(a)+1) கடைசியில் index error தரும்.",
+  "explanation_hi": "off-by-one गलती में loop एक बार ज्यादा या कम चलता है। जैसे range(len(a)+1) आखिर में index error देता है।",
+  "explanation_te": "off-by-one తప్పు అంటే loop ఒకసారి ఎక్కువ లేదా తక్కువ నడవడం. ఉదా: range(len(a)+1) చివరలో index error ఇస్తుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "function",
+  "term": "function",
+  "category": "functions",
+  "definition_en": "A named, reusable block of code that can take inputs and return a result; defined with def in Python.",
+  "triggers": [
+   "\\bdef\\b",
+   "\\b(void|int|float|double|String|boolean)\\s+\\w+\\s*\\([^)]*\\)\\s*\\{"
+  ],
+  "explanation_ta": "function என்பது பெயரிடப்பட்ட குறியீட்டுத் தொகுப்பு; தேவைப்படும் போதெல்லாம் அதை அழைத்து மீண்டும் பயன்படுத்தலாம். def மூலம் உருவாக்கப்படும்.",
+  "explanation_hi": "function नाम दिया हुआ कोड का समूह है जिसे जरूरत पर बार-बार बुलाया जा सकता है। Python में इसे def से बनाते हैं।",
+  "explanation_te": "function అంటే పేరు పెట్టిన కోడ్ సమూహం; అవసరమైనప్పుడల్లా పిలిచి మళ్లీ వాడొచ్చు. Python లో def తో తయారు చేస్తారు.",
+  "reviewed": false
+ },
+ {
+  "id": "parameter",
+  "term": "parameter",
+  "category": "functions",
+  "definition_en": "A variable in a function definition that receives the value passed by the caller.",
+  "triggers": [
+   "\\bdef\\s+\\w+\\s*\\([^)]*\\w"
+  ],
+  "explanation_ta": "parameter என்பது function-க்குள் வரும் உள்ளீட்டு மாறி. function அழைக்கும் போது கொடுக்கும் மதிப்பு argument எனப்படும்.",
+  "explanation_hi": "parameter function के अंदर आने वाला इनपुट वेरिएबल है। बुलाते समय जो मान देते हैं उसे argument कहते हैं।",
+  "explanation_te": "parameter అంటే function లోపల ఇన్‌పుట్ తీసుకునే వేరియబుల్. పిలిచేటప్పుడు ఇచ్చే విలువను argument అంటారు.",
+  "reviewed": false
+ },
+ {
+  "id": "return_value",
+  "term": "return value",
+  "category": "functions",
+  "definition_en": "The result a function sends back with return. A function without return gives back None in Python.",
+  "triggers": [
+   "\\breturn\\b"
+  ],
+  "explanation_ta": "return என்பது function-ன் முடிவை அழைத்த இடத்திற்குத் திருப்பி அனுப்பும். return இல்லையென்றால் function None தரும்.",
+  "explanation_hi": "return function का नतीजा बुलाने वाली जगह को लौटाता है। return न हो तो function None देता है।",
+  "explanation_te": "return అనేది function ఫలితాన్ని పిలిచిన చోటికి తిరిగి ఇస్తుంది. return లేకపోతే function None ఇస్తుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "recursion",
+  "term": "recursion",
+  "category": "functions",
+  "definition_en": "A function calling itself to solve a smaller version of the same problem; it needs a base case to stop.",
+  "triggers": [],
+  "explanation_ta": "recursion என்பது ஒரு function தன்னையே அழைத்துக்கொள்வது; பெரிய பிரச்சனையை சிறிய அதே வகை பிரச்சனைகளாகப் பிரிக்கும். base case அவசியம்.",
+  "explanation_hi": "recursion में function खुद को ही बुलाता है और बड़ी समस्या को उसी तरह की छोटी समस्याओं में बाँटता है। base case जरूरी है।",
+  "explanation_te": "recursion అంటే function తనను తానే పిలుచుకోవడం; పెద్ద సమస్యను అదే రకమైన చిన్న సమస్యలుగా విభజిస్తుంది. base case తప్పనిసరి.",
+  "reviewed": false
+ },
+ {
+  "id": "base_case",
+  "term": "base case",
+  "category": "functions",
+  "definition_en": "The simplest situation in a recursive function, where it returns directly without calling itself again.",
+  "triggers": [],
+  "explanation_ta": "base case என்பது recursion நிற்கும் எளிய நிலை (எ.கா. n <= 1 என்றால் n-ஐ return செய்). இது இல்லையென்றால் முடிவில்லாமல் அழைக்கும்.",
+  "explanation_hi": "base case वह सरल स्थिति है जहाँ recursion रुकता है (जैसे n <= 1 पर n लौटाना)। इसके बिना function अंतहीन बुलाता रहेगा।",
+  "explanation_te": "base case అంటే recursion ఆగే సులభమైన స్థితి (ఉదా: n <= 1 అయితే n ను return చేయడం). ఇది లేకపోతే అంతులేకుండా పిలుస్తూనే ఉంటుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "class",
+  "term": "class",
+  "category": "oop",
+  "definition_en": "A blueprint that defines the data (attributes) and actions (methods) of a kind of object.",
+  "triggers": [
+   "\\bclass\\b"
+  ],
+  "explanation_ta": "class என்பது பொருட்களை (objects) உருவாக்கும் வரைபடம்; அதில் தரவு (attributes) மற்றும் செயல்கள் (methods) இருக்கும்.",
+  "explanation_hi": "class objects बनाने का नक्शा है; इसमें डेटा (attributes) और काम (methods) होते हैं।",
+  "explanation_te": "class అంటే objects తయారు చేసే నమూనా; అందులో డేటా (attributes), పనులు (methods) ఉంటాయి.",
+  "reviewed": false
+ },
+ {
+  "id": "object",
+  "term": "object",
+  "category": "oop",
+  "definition_en": "A real instance created from a class, holding its own data.",
+  "triggers": [
+   "\\bnew\\s+\\w+\\(|=\\s*[A-Z]\\w*\\("
+  ],
+  "explanation_ta": "object என்பது class-ல் இருந்து உருவாக்கப்பட்ட உண்மையான நகல். எ.கா. s = Student(\"Ravi\", 52).",
+  "explanation_hi": "object class से बनी असली प्रति है। जैसे s = Student(\"Ravi\", 52)।",
+  "explanation_te": "object అంటే class నుండి తయారైన నిజమైన ప్రతి. ఉదా: s = Student(\"Ravi\", 52).",
+  "reviewed": false
+ },
+ {
+  "id": "constructor",
+  "term": "constructor",
+  "category": "oop",
+  "definition_en": "A special method that runs when an object is created and sets its initial values: __init__ in Python, same name as the class in Java/C++.",
+  "triggers": [
+   "__init__",
+   "(?m)^\\s*[A-Z]\\w*\\s*\\([^)]*\\)\\s*\\{"
+  ],
+  "explanation_ta": "constructor என்பது object உருவாகும் போது தானாக இயங்கி தொடக்க மதிப்புகளை அமைக்கும். Python-ல் __init__, Java/C++-ல் class பெயர்.",
+  "explanation_hi": "constructor object बनते समय अपने-आप चलकर शुरुआती मान सेट करता है। Python में __init__, Java/C++ में class का नाम।",
+  "explanation_te": "constructor అంటే object తయారయ్యేటప్పుడు ఆటోమేటిగ్గా నడిచి ప్రారంభ విలువలు సెట్ చేస్తుంది. Python లో __init__, Java/C++ లో class పేరు.",
+  "reviewed": false
+ },
+ {
+  "id": "self",
+  "term": "self / this",
+  "category": "oop",
+  "definition_en": "In Python methods, the first parameter that refers to the current object, used as self.name. Java and C++ use this.",
+  "triggers": [
+   "\\bself\\b|\\bthis\\b"
+  ],
+  "explanation_ta": "self என்பது method-க்குள் அந்த object-ஐயே குறிக்கும். self.name என்றால் அந்த object-ன் name.",
+  "explanation_hi": "self method के अंदर उसी object को दर्शाता है। self.name यानी उसी object का name।",
+  "explanation_te": "self అంటే method లోపల ఆ object నే సూచిస్తుంది. self.name అంటే ఆ object యొక్క name.",
+  "reviewed": false
+ },
+ {
+  "id": "exception",
+  "term": "exception",
+  "category": "errors",
+  "definition_en": "An error that occurs while the program runs; if it is not handled the program stops.",
+  "triggers": [
+   "\\bexcept\\b|\\bcatch\\b|\\bthrow\\b|Exception"
+  ],
+  "explanation_ta": "exception என்பது program ஓடும் போது வரும் பிழை (எ.கா. 0-ஆல் வகுத்தல்). கையாளாவிட்டால் program நின்றுவிடும்.",
+  "explanation_hi": "exception program चलते समय आने वाली गलती है (जैसे 0 से भाग)। संभाला न जाए तो program रुक जाता है।",
+  "explanation_te": "exception అంటే program నడుస్తున్నప్పుడు వచ్చే లోపం (ఉదా: 0 తో భాగించడం). నిర్వహించకపోతే program ఆగిపోతుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "try_except",
+  "term": "try / except",
+  "category": "errors",
+  "definition_en": "try holds risky code; except (catch in Java/C++) handles the error so the program does not crash.",
+  "triggers": [
+   "\\btry\\b"
+  ],
+  "explanation_ta": "try பகுதியில் ஆபத்தான குறியீட்டை எழுதுவோம்; பிழை வந்தால் except பகுதி இயங்கி program நிற்காமல் காக்கும்.",
+  "explanation_hi": "try में जोखिम वाला कोड लिखते हैं; गलती आए तो except वाला हिस्सा चलता है और program रुकता नहीं।",
+  "explanation_te": "try లో ప్రమాదకరమైన కోడ్ రాస్తాం; లోపం వస్తే except భాగం నడిచి program ఆగకుండా కాపాడుతుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "index",
+  "term": "index",
+  "category": "data_structures",
+  "definition_en": "The position number of an item in a list or array; counting starts from 0, so the last index is length - 1.",
+  "triggers": [
+   "\\[\\s*\\w+\\s*\\]"
+  ],
+  "explanation_ta": "index என்பது list/array-ல் ஒரு உறுப்பின் இடத்தெண்; 0-ல் இருந்து தொடங்கும். 3 உறுப்புகள் இருந்தால் கடைசி index 2.",
+  "explanation_hi": "index list/array में किसी तत्व की जगह का नंबर है; यह 0 से शुरू होता है। 3 तत्व हों तो आखिरी index 2 है।",
+  "explanation_te": "index అంటే list/array లో ఒక అంశం స్థానం సంఖ్య; 0 నుండి మొదలవుతుంది. 3 అంశాలుంటే చివరి index 2.",
+  "reviewed": false,
+  "trigger_weight": 0.4
+ },
+ {
+  "id": "array",
+  "term": "array",
+  "category": "data_structures",
+  "definition_en": "A fixed-size collection of items of the same type stored one after another in memory (Java/C++).",
+  "triggers": [
+   "\\bint\\s*\\[\\]|\\bnew\\s+\\w+\\s*\\[|\\bint\\s+\\w+\\s*\\[\\d*\\]"
+  ],
+  "explanation_ta": "array என்பது ஒரே வகை மதிப்புகளை நினைவகத்தில் அடுத்தடுத்து சேமிக்கும் நிலையான அளவு அமைப்பு. Java/C++-ல் size முன்பே சொல்ல வேண்டும்.",
+  "explanation_hi": "array एक ही प्रकार के मानों को मेमोरी में साथ-साथ रखने वाली तय आकार की संरचना है। Java/C++ में size पहले बताना पड़ता है।",
+  "explanation_te": "array అంటే ఒకే రకమైన విలువలను మెమరీలో వరుసగా నిల్వ చేసే స్థిర పరిమాణ నిర్మాణం. Java/C++ లో size ముందే చెప్పాలి.",
+  "reviewed": false
+ },
+ {
+  "id": "pointer",
+  "term": "pointer",
+  "category": "memory",
+  "definition_en": "A variable that stores a memory address. * reads the value at the address and & gets a variable's address (C++).",
+  "triggers": [
+   "\\b(int|char|float|double)\\s*\\*\\s*\\w+|(?<!&)&\\w"
+  ],
+  "explanation_ta": "pointer என்பது ஒரு மாறியின் நினைவக முகவரியைச் சேமிக்கும் மாறி. * மூலம் அந்த முகவரியில் உள்ள மதிப்பை எடுக்கலாம்; & மூலம் முகவரி பெறலாம்.",
+  "explanation_hi": "pointer ऐसा वेरिएबल है जो किसी वेरिएबल का मेमोरी पता रखता है। * से उस पते का मान मिलता है और & से पता मिलता है।",
+  "explanation_te": "pointer అంటే ఒక వేరియబుల్ మెమరీ చిరునామాను నిల్వ చేసే వేరియబుల్. * తో ఆ చిరునామాలోని విలువ, & తో చిరునామా పొందవచ్చు.",
+  "reviewed": false
+ },
+ {
+  "id": "memory_leak",
+  "term": "memory leak",
+  "category": "pitfall",
+  "definition_en": "Memory taken with new (or malloc) that is never released with delete (or free), so it stays reserved until the program ends. Pitfall.",
+  "triggers": [],
+  "explanation_ta": "new மூலம் ஒதுக்கிய நினைவகத்தை delete செய்யாவிட்டால் அது விடுவிக்கப்படாது; இதுவே memory leak. நீண்ட நேரம் ஓடினால் நினைவகம் தீர்ந்துவிடும்.",
+  "explanation_hi": "new से ली हुई मेमोरी को delete न करें तो वह वापस नहीं मिलती; इसे memory leak कहते हैं। लंबे समय में मेमोरी खत्म हो सकती है।",
+  "explanation_te": "new తో తీసుకున్న మెమరీని delete చేయకపోతే అది విడుదల కాదు; దీన్నే memory leak అంటారు. ఎక్కువసేపు నడిస్తే మెమరీ అయిపోవచ్చు.",
+  "reviewed": false
+ },
+ {
+  "id": "uninitialized_variable",
+  "term": "uninitialized variable",
+  "category": "pitfall",
+  "definition_en": "A variable used before it is given a value; in C++ it holds a random leftover value. Always give a starting value. Pitfall.",
+  "triggers": [
+   "\\b(int|float|double|long|char)\\s+\\w+\\s*;"
+  ],
+  "explanation_ta": "மதிப்பு கொடுக்காமல் பயன்படுத்தும் மாறியில் C++-ல் குப்பை மதிப்பு இருக்கும். அதனால் எப்போதும் int count = 0; போல் தொடக்க மதிப்பு கொடுக்கவும்.",
+  "explanation_hi": "बिना मान दिए इस्तेमाल किए गए वेरिएबल में C++ में कचरा मान होता है। इसलिए हमेशा int count = 0; जैसे शुरुआती मान दें।",
+  "explanation_te": "విలువ ఇవ్వకుండా వాడిన వేరియబుల్‌లో C++ లో చెత్త విలువ ఉంటుంది. అందుకే ఎప్పుడూ int count = 0; లాగా ప్రారంభ విలువ ఇవ్వండి.",
+  "reviewed": false
+ },
+ {
+  "id": "mutable_default_argument",
+  "term": "mutable default argument",
+  "category": "pitfall",
+  "definition_en": "A default parameter like bucket=[] is created once and shared by every call, so changes pile up. Use None and create a new list inside. Pitfall.",
+  "triggers": [
+   "def\\s+\\w+\\([^)]*=\\s*(\\[\\]|\\{\\})"
+  ],
+  "explanation_ta": "def f(x, bucket=[]) போன்ற default list ஒருமுறை மட்டுமே உருவாகி எல்லா அழைப்புகளிலும் பகிரப்படும். அதனால் bucket=None கொடுத்து உள்ளே புதிய list உருவாக்கவும்.",
+  "explanation_hi": "def f(x, bucket=[]) जैसी default list एक ही बार बनती है और हर कॉल में साझा होती है। इसलिए bucket=None रखकर अंदर नई list बनाएँ।",
+  "explanation_te": "def f(x, bucket=[]) లాంటి default list ఒక్కసారే తయారై అన్ని కాల్స్‌లో పంచుకోబడుతుంది. కాబట్టి bucket=None ఇచ్చి లోపల కొత్త list తయారు చేయండి.",
+  "reviewed": false
+ },
+ {
+  "id": "string_comparison",
+  "term": "string comparison (==)",
+  "category": "pitfall",
+  "definition_en": "In Java, == compares object references, not text; use a.equals(b) to compare the characters. Pitfall.",
+  "triggers": [
+   "\\bString\\b[\\s\\S]*\\w\\s*==\\s*\\w"
+  ],
+  "explanation_ta": "Java-ல் == இரண்டு string objects ஒரே நினைவக இடத்தில் உள்ளதா என்று பார்க்கும், எழுத்துகளை அல்ல. எழுத்துகளை ஒப்பிட a.equals(b) பயன்படுத்தவும்.",
+  "explanation_hi": "Java में == देखता है कि दो string objects एक ही मेमोरी जगह पर हैं या नहीं, अक्षर नहीं। अक्षर मिलाने के लिए a.equals(b) इस्तेमाल करें।",
+  "explanation_te": "Java లో == రెండు string objects ఒకే మెమరీ స్థానంలో ఉన్నాయా అని చూస్తుంది, అక్షరాలను కాదు. అక్షరాలు పోల్చడానికి a.equals(b) వాడండి.",
+  "reviewed": false
+ },
+ {
+  "id": "bubble_sort",
+  "term": "bubble sort",
+  "category": "algorithms",
+  "definition_en": "A simple sort that repeatedly swaps neighbouring items that are in the wrong order. It takes O(n^2) time.",
+  "triggers": [
+   "\\w+\\[\\s*j\\s*\\]\\s*>\\s*\\w+\\[\\s*j\\s*\\+\\s*1\\s*\\]"
+  ],
+  "explanation_ta": "bubble sort அருகருகே உள்ள இரு மதிப்புகளை ஒப்பிட்டு தவறான வரிசையில் இருந்தால் இடமாற்றும்; இப்படி பலமுறை செய்தால் பட்டியல் வரிசைப்படும்.",
+  "explanation_hi": "bubble sort पास-पास के दो मानों की तुलना करके गलत क्रम में हों तो अदला-बदली करता है; बार-बार ऐसा करने पर list क्रम में आ जाती है।",
+  "explanation_te": "bubble sort పక్కపక్కన ఉన్న రెండు విలువలను పోల్చి, తప్పు వరుసలో ఉంటే మార్చుతుంది; ఇలా చాలాసార్లు చేస్తే list వరుసలోకి వస్తుంది.",
+  "reviewed": false
+ },
+ {
+  "id": "integer",
+  "term": "integer",
+  "category": "basics",
+  "definition_en": "A whole number without a decimal point, such as 5 or -12.",
+  "triggers": [
+   "\\bint\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "float",
+  "term": "float / decimal number",
+  "category": "basics",
+  "definition_en": "A number with a decimal point, such as 3.14. It is stored approximately, so tiny rounding errors can appear.",
+  "triggers": [
+   "\\bfloat\\b|\\bdouble\\b|\\d\\.\\d"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "boolean",
+  "term": "boolean",
+  "category": "basics",
+  "definition_en": "A value that is either True or False, used in conditions.",
+  "triggers": [
+   "\\bTrue\\b|\\bFalse\\b|\\bbool(ean)?\\b|\\btrue\\b|\\bfalse\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "comment",
+  "term": "comment",
+  "category": "basics",
+  "definition_en": "Text ignored by the computer, written to explain code to humans. It starts with # in Python and // in Java/C++.",
+  "triggers": [
+   "#\\s|//"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "operator",
+  "term": "operator",
+  "category": "basics",
+  "definition_en": "A symbol that performs an operation on values, such as +, -, *, / or ==.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "assignment",
+  "term": "assignment",
+  "category": "basics",
+  "definition_en": "Storing a value in a variable using =. It is not mathematical equality.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "expression",
+  "term": "expression",
+  "category": "basics",
+  "definition_en": "A combination of values, variables and operators that produces one value, such as a + b * 2.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "statement",
+  "term": "statement",
+  "category": "basics",
+  "definition_en": "One complete instruction that the program executes, such as an assignment or a print call.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "input_output",
+  "term": "input and output",
+  "category": "basics",
+  "definition_en": "Input reads data from the user (input in Python, cin in C++, Scanner in Java); output shows data (print, cout, System.out.println).",
+  "triggers": [
+   "\\binput\\(|\\bcin\\b|\\bScanner\\b|\\bprint\\(|\\bcout\\b|System\\.out"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "type_conversion",
+  "term": "type conversion",
+  "category": "basics",
+  "definition_en": "Changing a value from one data type to another, such as int('5') or str(5).",
+  "triggers": [
+   "\\bint\\(|\\bstr\\(|\\bfloat\\("
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "constant",
+  "term": "constant",
+  "category": "basics",
+  "definition_en": "A value that should never change while the program runs, written in CAPITAL letters or declared final/const.",
+  "triggers": [
+   "\\bfinal\\b|\\bconst\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "else_statement",
+  "term": "else",
+  "category": "control",
+  "definition_en": "The branch of an if statement that runs when the condition is false.",
+  "triggers": [
+   "\\belse\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "elif",
+  "term": "elif / else if",
+  "category": "control",
+  "definition_en": "Checks another condition when the earlier if conditions were false.",
+  "triggers": [
+   "\\belif\\b|else\\s+if"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "comparison_operator",
+  "term": "comparison operator",
+  "category": "control",
+  "definition_en": "Operators that compare two values and give True or False: ==, !=, <, >, <=, >=.",
+  "triggers": [
+   "==|!=|<=|>="
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.4
+ },
+ {
+  "id": "logical_operator",
+  "term": "logical operator",
+  "category": "control",
+  "definition_en": "Operators that combine conditions: and, or, not in Python; &&, ||, ! in Java/C++.",
+  "triggers": [
+   "\\band\\b|\\bor\\b|\\bnot\\b|&&|\\|\\|"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.4
+ },
+ {
+  "id": "break_statement",
+  "term": "break",
+  "category": "control",
+  "definition_en": "Stops the nearest loop immediately and continues after it.",
+  "triggers": [
+   "\\bbreak\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "continue_statement",
+  "term": "continue",
+  "category": "control",
+  "definition_en": "Skips the rest of the current loop round and jumps to the next round.",
+  "triggers": [
+   "\\bcontinue\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "nested_loop",
+  "term": "nested loop",
+  "category": "control",
+  "definition_en": "A loop inside another loop. The inner loop runs completely for every round of the outer loop.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "range_function",
+  "term": "range()",
+  "category": "control",
+  "definition_en": "Python's range(a, b) produces the numbers from a up to, but not including, b.",
+  "triggers": [
+   "\\brange\\("
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tuple",
+  "term": "tuple",
+  "category": "data_structures",
+  "definition_en": "An ordered collection like a list, but it cannot be changed after creation. Written with round brackets.",
+  "triggers": [
+   "\\btuple\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "set",
+  "term": "set",
+  "category": "data_structures",
+  "definition_en": "A collection of unique items with no duplicates and no fixed order.",
+  "triggers": [
+   "\\bset\\(|\\bHashSet\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "slicing",
+  "term": "slicing",
+  "category": "data_structures",
+  "definition_en": "Taking part of a list or string with [start:end]. The end index is not included.",
+  "triggers": [
+   "\\[[^\\]\\[]*:[^\\]\\[]*\\]"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "append",
+  "term": "append",
+  "category": "data_structures",
+  "definition_en": "Adds one item at the end of a list with list.append(x).",
+  "triggers": [
+   "\\.append\\("
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "length",
+  "term": "length (len)",
+  "category": "data_structures",
+  "definition_en": "The number of items in a list or characters in a string: len(x) in Python, .length in Java, .size() in C++.",
+  "triggers": [
+   "\\blen\\(|\\.length\\b|\\.size\\(\\)"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.7
+ },
+ {
+  "id": "sorting",
+  "term": "sorting",
+  "category": "data_structures",
+  "definition_en": "Arranging items in order, such as smallest to largest. Python offers sorted() and list.sort().",
+  "triggers": [
+   "\\bsort(ed)?\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "stack",
+  "term": "stack",
+  "category": "data_structures",
+  "definition_en": "A last-in, first-out collection: the most recently added item is removed first.",
+  "triggers": [
+   "\\b[sS]tack\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "queue",
+  "term": "queue",
+  "category": "data_structures",
+  "definition_en": "A first-in, first-out collection: the oldest item is removed first.",
+  "triggers": [
+   "\\b[qQ]ueue\\b|\\bdeque\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "two_d_array",
+  "term": "2D array / matrix",
+  "category": "data_structures",
+  "definition_en": "A table of rows and columns stored as an array of arrays and accessed like a[row][col].",
+  "triggers": [
+   "\\]\\s*\\["
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "argument",
+  "term": "argument",
+  "category": "functions",
+  "definition_en": "The actual value passed to a function when it is called.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "default_argument",
+  "term": "default argument",
+  "category": "functions",
+  "definition_en": "A parameter value used automatically when the caller gives none, such as def greet(name='friend').",
+  "triggers": [
+   "def\\s+\\w+\\([^)]*=\\s*[^)]+\\)"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "scope",
+  "term": "scope",
+  "category": "functions",
+  "definition_en": "The part of the program where a variable can be used. A variable created inside a function is not visible outside it.",
+  "triggers": [
+   "\\bglobal\\b|\\bnonlocal\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "lambda",
+  "term": "lambda",
+  "category": "functions",
+  "definition_en": "A small anonymous function written in one line: lambda x: x * 2.",
+  "triggers": [
+   "\\blambda\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "built_in_function",
+  "term": "built-in function",
+  "category": "functions",
+  "definition_en": "A function that comes ready with the language, such as print, len, max or sum.",
+  "triggers": [
+   "\\bmax\\(|\\bmin\\(|\\bsum\\(|\\babs\\("
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "method",
+  "term": "method",
+  "category": "oop",
+  "definition_en": "A function that belongs to a class or object and is called with a dot, such as list.append(x).",
+  "triggers": [
+   "\\bdef\\s+\\w+\\(\\s*self"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "attribute",
+  "term": "attribute",
+  "category": "oop",
+  "definition_en": "A variable that belongs to an object and stores its data, such as self.name.",
+  "triggers": [
+   "self\\.\\w+|this\\.\\w+"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "inheritance",
+  "term": "inheritance",
+  "category": "oop",
+  "definition_en": "A class reusing the fields and methods of a parent class and adding its own.",
+  "triggers": [
+   "\\bextends\\b|class\\s+\\w+\\(\\w+\\)|:\\s*public\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "polymorphism",
+  "term": "polymorphism",
+  "category": "oop",
+  "definition_en": "The same method name behaving differently depending on the object that calls it.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "encapsulation",
+  "term": "encapsulation",
+  "category": "oop",
+  "definition_en": "Keeping data and the methods that use it together in a class and hiding the data from direct outside access.",
+  "triggers": [
+   "\\bprivate\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "abstraction",
+  "term": "abstraction",
+  "category": "oop",
+  "definition_en": "Showing only what is needed and hiding the complex details behind a simple interface.",
+  "triggers": [
+   "\\babstract\\b|\\bABC\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "interface",
+  "term": "interface",
+  "category": "oop",
+  "definition_en": "A contract listing the methods a class must provide, without writing their bodies.",
+  "triggers": [
+   "\\binterface\\b|\\bimplements\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "method_overriding",
+  "term": "method overriding",
+  "category": "oop",
+  "definition_en": "A child class providing its own version of a method already defined in the parent class.",
+  "triggers": [
+   "@Override"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "static_member",
+  "term": "static",
+  "category": "oop",
+  "definition_en": "A variable or method that belongs to the class itself rather than to any one object.",
+  "triggers": [
+   "\\bstatic\\b"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "access_modifier",
+  "term": "access modifier",
+  "category": "oop",
+  "definition_en": "Keywords such as public, private and protected that control which code may use a class member.",
+  "triggers": [
+   "\\bpublic\\b|\\bprotected\\b"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "syntax_error",
+  "term": "syntax error",
+  "category": "errors",
+  "definition_en": "A mistake in the written form of the code, such as a missing bracket or colon, found before the program runs.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "runtime_error",
+  "term": "runtime error",
+  "category": "errors",
+  "definition_en": "An error that happens while the program is running, such as dividing by zero or using a bad index.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "logical_error",
+  "term": "logical error",
+  "category": "errors",
+  "definition_en": "The program runs but gives a wrong result because its logic is wrong.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "bug",
+  "term": "bug",
+  "category": "errors",
+  "definition_en": "Any mistake in a program that makes it behave in an unintended way.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "debugging",
+  "term": "debugging",
+  "category": "errors",
+  "definition_en": "Finding and fixing bugs, for example by printing values, reading error messages or stepping through the code.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "stack_trace",
+  "term": "stack trace",
+  "category": "errors",
+  "definition_en": "The list of function calls printed when a program crashes, showing where the error happened. Read it from the bottom line up.",
+  "triggers": [
+   "Traceback"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "index_error",
+  "term": "index error",
+  "category": "errors",
+  "definition_en": "Error raised when you use an index that does not exist: IndexError in Python, ArrayIndexOutOfBoundsException in Java.",
+  "triggers": [
+   "IndexError|IndexOutOfBounds"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "null_none",
+  "term": "None / null",
+  "category": "errors",
+  "definition_en": "A special value meaning 'no value': None in Python, null in Java, nullptr in C++. Using it as if it held data causes errors.",
+  "triggers": [
+   "\\bNone\\b|\\bnull\\b|\\bnullptr\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "reference",
+  "term": "reference",
+  "category": "memory",
+  "definition_en": "A name that refers to an object in memory instead of holding a copy of it. In C++ it is written with & after the type.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "garbage_collection",
+  "term": "garbage collection",
+  "category": "memory",
+  "definition_en": "Automatic freeing of memory the program no longer uses. Python and Java do it; C++ does not.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "dynamic_memory",
+  "term": "dynamic memory",
+  "category": "memory",
+  "definition_en": "Memory requested while the program runs (new in C++/Java, malloc in C) and kept until it is released.",
+  "triggers": [
+   "\\bnew\\b|\\bmalloc\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "heap_stack_memory",
+  "term": "stack and heap memory",
+  "category": "memory",
+  "definition_en": "The stack holds local variables and function calls and is cleaned automatically; the heap holds dynamically allocated memory that must be managed.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "integer_overflow",
+  "term": "integer overflow",
+  "category": "memory",
+  "definition_en": "When a calculation gives a number too large for the integer type, so it wraps around to a wrong value (Java, C++).",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "algorithm",
+  "term": "algorithm",
+  "category": "algorithms",
+  "definition_en": "A step-by-step procedure for solving a problem.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "time_complexity",
+  "term": "time complexity",
+  "category": "algorithms",
+  "definition_en": "How the running time of an algorithm grows as the input size grows.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "big_o",
+  "term": "Big-O notation",
+  "category": "algorithms",
+  "definition_en": "Notation such as O(n) or O(n^2) that describes how an algorithm's time or memory grows with input size.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "linear_search",
+  "term": "linear search",
+  "category": "algorithms",
+  "definition_en": "Checking items one by one from the start until the target is found. It takes O(n) time.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "binary_search",
+  "term": "binary search",
+  "category": "algorithms",
+  "definition_en": "Finding an item in a sorted list by repeatedly halving the search range. It takes O(log n) time.",
+  "triggers": [
+   "\\bmid\\b|\\bbinary\\b"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "flowchart",
+  "term": "flowchart",
+  "category": "algorithms",
+  "definition_en": "A diagram of boxes and arrows showing the steps and decisions of a program.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "pseudocode",
+  "term": "pseudocode",
+  "category": "algorithms",
+  "definition_en": "Plain-language, code-like steps used to plan an algorithm before writing real code.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "compiler",
+  "term": "compiler",
+  "category": "tools",
+  "definition_en": "A program that translates the whole source code into machine code or bytecode before it runs (C++, Java).",
+  "triggers": [
+   "#include"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "interpreter",
+  "term": "interpreter",
+  "category": "tools",
+  "definition_en": "A program that reads and runs the source code line by line, as Python does.",
+  "triggers": [],
+  "reviewed": false
+ },
+ {
+  "id": "main_function",
+  "term": "main function",
+  "category": "tools",
+  "definition_en": "The entry point where a program starts running: main() in C++, public static void main in Java.",
+  "triggers": [
+   "\\bmain\\s*\\("
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "import_statement",
+  "term": "import / include",
+  "category": "tools",
+  "definition_en": "Brings code from a module or library into your program, for example import math or #include <iostream>.",
+  "triggers": [
+   "(?m)^\\s*(import|from)\\s+\\w+",
+   "#include"
+  ],
+  "reviewed": false,
+  "trigger_weight": 0.3
+ },
+ {
+  "id": "integer_division",
+  "term": "integer division",
+  "category": "pitfall",
+  "definition_en": "Division of two integers discards the fraction in Java/C++: 7 / 2 gives 3. Convert one value to double to get 3.5.",
+  "triggers": [
+   "/\\s*\\w+\\.length\\b|/\\s*\\w+\\.size\\(\\)"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "modulo_operator",
+  "term": "modulo %",
+  "category": "basics",
+  "definition_en": "The % operator gives the remainder after division. i % 2 == 0 checks whether i is even.",
+  "triggers": [
+   "\\b\\w+\\s*%\\s*\\w+\\s*(==|!=)"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "missing_return",
+  "term": "missing return",
+  "category": "pitfall",
+  "definition_en": "A function that never executes return gives back None in Python, so the caller receives no useful value. Pitfall.",
+  "triggers": [],
+  "reviewed": false
+ }
+]

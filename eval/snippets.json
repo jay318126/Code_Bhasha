@@ -1,0 +1,443 @@
+[
+  {
+    "id": "py_01",
+    "language": "python",
+    "category": "basics",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "print",
+      "name",
+      "age"
+    ],
+    "code": "name = \"Asha\"\nage = 20\nprint(\"Hello\", name)\nprint(\"Next year you will be\", age + 1)",
+    "rag_expect": [
+      "variable",
+      "data_type"
+    ]
+  },
+  {
+    "id": "py_02",
+    "language": "python",
+    "category": "loops",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "for",
+      "range",
+      "total",
+      "print"
+    ],
+    "code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)",
+    "rag_expect": [
+      "for_loop",
+      "range_function",
+      "variable"
+    ]
+  },
+  {
+    "id": "py_03",
+    "language": "python",
+    "category": "functions",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "def",
+      "for",
+      "range",
+      "return",
+      "factorial"
+    ],
+    "code": "def factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result = result * i\n    return result\n\nprint(factorial(5))",
+    "rag_expect": [
+      "function",
+      "return_value",
+      "for_loop"
+    ]
+  },
+  {
+    "id": "py_04",
+    "language": "python",
+    "category": "lists",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "for",
+      "if",
+      "biggest",
+      "print"
+    ],
+    "code": "nums = [4, 9, 2, 7]\nbiggest = nums[0]\nfor n in nums:\n    if n > biggest:\n        biggest = n\nprint(biggest)",
+    "rag_expect": [
+      "list",
+      "for_loop",
+      "if_statement"
+    ]
+  },
+  {
+    "id": "py_05",
+    "language": "python",
+    "category": "loops",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "while",
+      "count",
+      "print"
+    ],
+    "code": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go!\")",
+    "rag_expect": [
+      "while_loop",
+      "loop"
+    ]
+  },
+  {
+    "id": "py_06",
+    "language": "python",
+    "category": "dictionaries",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "split",
+      "counts",
+      "get",
+      "for"
+    ],
+    "code": "text = \"to be or not to be\"\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)",
+    "rag_expect": [
+      "dictionary",
+      "for_loop"
+    ]
+  },
+  {
+    "id": "py_07",
+    "language": "python",
+    "category": "recursion",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "def",
+      "fib",
+      "return",
+      "if"
+    ],
+    "code": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(6))",
+    "rag_expect": [
+      "recursion",
+      "base_case",
+      "function"
+    ]
+  },
+  {
+    "id": "py_08",
+    "language": "python",
+    "category": "oop",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "class",
+      "__init__",
+      "self",
+      "grade",
+      "return"
+    ],
+    "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def grade(self):\n        return \"Pass\" if self.marks >= 35 else \"Fail\"\n\ns = Student(\"Ravi\", 52)\nprint(s.name, s.grade())",
+    "rag_expect": [
+      "class",
+      "constructor",
+      "self"
+    ]
+  },
+  {
+    "id": "py_09",
+    "language": "python",
+    "category": "errors",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "try",
+      "except",
+      "int",
+      "input",
+      "ZeroDivisionError"
+    ],
+    "code": "try:\n    number = int(input(\"Enter a number: \"))\n    print(10 / number)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nexcept ValueError:\n    print(\"Please enter digits only\")",
+    "rag_expect": [
+      "try_except",
+      "exception"
+    ]
+  },
+  {
+    "id": "py_10",
+    "language": "python",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "i is never incremented inside the loop, so it runs forever (infinite loop).",
+    "concepts": [
+      "while",
+      "print"
+    ],
+    "code": "i = 1\nwhile i <= 5:\n    print(i)",
+    "rag_expect": [
+      "infinite_loop",
+      "while_loop"
+    ]
+  },
+  {
+    "id": "py_11",
+    "language": "python",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "range(len(items) + 1) goes one past the last index, so the last iteration raises IndexError.",
+    "concepts": [
+      "for",
+      "range",
+      "len",
+      "print"
+    ],
+    "code": "items = [\"a\", \"b\", \"c\"]\nfor i in range(len(items) + 1):\n    print(items[i])",
+    "rag_expect": [
+      "off_by_one",
+      "index",
+      "for_loop"
+    ]
+  },
+  {
+    "id": "py_12",
+    "language": "python",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "add() never returns a value, so it returns None and print shows None instead of 5.",
+    "concepts": [
+      "def",
+      "print",
+      "result"
+    ],
+    "code": "def add(a, b):\n    result = a + b\n\nprint(add(2, 3))",
+    "rag_expect": [
+      "missing_return",
+      "return_value",
+      "function"
+    ]
+  },
+  {
+    "id": "py_13",
+    "language": "python",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "Mutable default argument: the same list is reused between calls, so the second call prints [1, 2] instead of [2].",
+    "concepts": [
+      "def",
+      "append",
+      "bucket"
+    ],
+    "code": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))",
+    "rag_expect": [
+      "mutable_default_argument",
+      "function",
+      "list"
+    ]
+  },
+  {
+    "id": "py_14",
+    "language": "python",
+    "category": "sorting",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "for",
+      "range",
+      "len",
+      "if",
+      "data"
+    ],
+    "code": "data = [5, 3, 8, 1]\nfor i in range(len(data)):\n    for j in range(len(data) - i - 1):\n        if data[j] > data[j + 1]:\n            data[j], data[j + 1] = data[j + 1], data[j]\nprint(data)",
+    "rag_expect": [
+      "bubble_sort",
+      "nested_loop",
+      "for_loop"
+    ]
+  },
+  {
+    "id": "java_01",
+    "language": "java",
+    "category": "basics",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "int",
+      "System.out.println",
+      "main"
+    ],
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 5, b = 7;\n        System.out.println(\"Sum = \" + (a + b));\n    }\n}",
+    "rag_expect": [
+      "data_type",
+      "variable"
+    ]
+  },
+  {
+    "id": "java_02",
+    "language": "java",
+    "category": "arrays",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "for",
+      "int",
+      "total",
+      "length"
+    ],
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] marks = {70, 85, 90};\n        int total = 0;\n        for (int m : marks) {\n            total += m;\n        }\n        System.out.println(total / marks.length);\n    }\n}",
+    "rag_expect": [
+      "array",
+      "for_loop",
+      "integer_division"
+    ]
+  },
+  {
+    "id": "java_03",
+    "language": "java",
+    "category": "oop",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "class",
+      "Rectangle",
+      "return",
+      "new",
+      "area"
+    ],
+    "code": "public class Main {\n    static class Rectangle {\n        int width, height;\n\n        Rectangle(int w, int h) {\n            width = w;\n            height = h;\n        }\n\n        int area() {\n            return width * height;\n        }\n    }\n\n    public static void main(String[] args) {\n        Rectangle r = new Rectangle(4, 5);\n        System.out.println(r.area());\n    }\n}",
+    "rag_expect": [
+      "class",
+      "constructor",
+      "object"
+    ]
+  },
+  {
+    "id": "java_04",
+    "language": "java",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "== compares object references, not text, so it prints Different. Strings should be compared with a.equals(b).",
+    "concepts": [
+      "String",
+      "new",
+      "if",
+      "else"
+    ],
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"hello\");\n        String b = new String(\"hello\");\n        if (a == b) {\n            System.out.println(\"Same\");\n        } else {\n            System.out.println(\"Different\");\n        }\n    }\n}",
+    "rag_expect": [
+      "string_comparison",
+      "object"
+    ]
+  },
+  {
+    "id": "java_05",
+    "language": "java",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "The condition i <= nums.length goes one past the last index, causing ArrayIndexOutOfBoundsException when i is 3.",
+    "concepts": [
+      "int",
+      "for",
+      "length",
+      "nums"
+    ],
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = new int[3];\n        for (int i = 0; i <= nums.length; i++) {\n            nums[i] = i * 2;\n        }\n    }\n}",
+    "rag_expect": [
+      "off_by_one",
+      "array",
+      "index"
+    ]
+  },
+  {
+    "id": "cpp_01",
+    "language": "cpp",
+    "category": "basics",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "cout",
+      "int",
+      "endl"
+    ],
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10, y = 4;\n    cout << x * y << endl;\n    return 0;\n}",
+    "rag_expect": [
+      "variable",
+      "data_type"
+    ]
+  },
+  {
+    "id": "cpp_02",
+    "language": "cpp",
+    "category": "loops",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "for",
+      "if",
+      "cout"
+    ],
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            cout << i << \" \";\n        }\n    }\n    return 0;\n}",
+    "rag_expect": [
+      "for_loop",
+      "if_statement",
+      "modulo_operator"
+    ]
+  },
+  {
+    "id": "cpp_03",
+    "language": "cpp",
+    "category": "pointers",
+    "has_bug": false,
+    "bug_hint": "",
+    "concepts": [
+      "void",
+      "int",
+      "temp",
+      "cout"
+    ],
+    "code": "#include <iostream>\nusing namespace std;\n\nvoid swapValues(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int p = 1, q = 2;\n    swapValues(&p, &q);\n    cout << p << \" \" << q << endl;\n    return 0;\n}",
+    "rag_expect": [
+      "pointer",
+      "function"
+    ]
+  },
+  {
+    "id": "cpp_04",
+    "language": "cpp",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "count is never initialised, so count++ works on an indeterminate value and the output is undefined. It should start at 0.",
+    "concepts": [
+      "int",
+      "count",
+      "for",
+      "cout"
+    ],
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int count;\n    for (int i = 0; i < 5; i++) {\n        count++;\n    }\n    cout << count << endl;\n    return 0;\n}",
+    "rag_expect": [
+      "uninitialized_variable",
+      "for_loop"
+    ]
+  },
+  {
+    "id": "cpp_05",
+    "language": "cpp",
+    "category": "buggy",
+    "has_bug": true,
+    "bug_hint": "Memory allocated with new is never released; delete p is missing, so there is a memory leak.",
+    "concepts": [
+      "new",
+      "int",
+      "cout"
+    ],
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int *p = new int(5);\n    cout << *p << endl;\n    return 0;\n}",
+    "rag_expect": [
+      "memory_leak",
+      "pointer",
+      "dynamic_memory"
+    ]
+  }
+]

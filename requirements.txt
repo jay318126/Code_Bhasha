@@ -1,7 +1,7 @@
 # ---- Day 1 ----
 fastapi==0.115.*
 uvicorn[standard]==0.32.*
-streamlit>=1.40
+streamlit>=1.50          # [DAY5-FIX] width="stretch" (was: >=1.40)
 requests>=2.32
 pydantic>=2.8
 python-dotenv>=1.0   # loads GROQ_API_KEY from .env
@@ -13,7 +13,13 @@ faiss-cpu>=1.8       # [DAY4-RAG] IndexFlatIP search. If it fails to install, de
 # ---- Optional ----
 # sentence-transformers   # [DAY4-RAG] BGE-M3 without Ollama (heavy: torch + ~2 GB model)
 
-# ---- Later (voice features, not needed yet) ----
-# python-multipart        # speech-to-text upload endpoint
-# edge-tts                # text-to-speech (online)
-# faster-whisper          # speech-to-text (offline)
+# ---- Day 5 ----
+python-multipart        # [DAY5] file and audio uploads
+gTTS                    # [DAY5-VOICE] text to speech (online)
+pypdf                   # [DAY5-DOCS] PDF
+python-docx             # [DAY5-DOCS] Word
+openpyxl                # [DAY5-DOCS] Excel .xlsx
+xlrd                    # [DAY5-DOCS] Excel .xls
+python-pptx             # [DAY5-DOCS] PowerPoint
+pillow                  # [DAY5-DOCS] scanned PDF pages
+# faster-whisper        # [DAY5-VOICE] optional offline speech to text (then set STT_BACKEND=local)

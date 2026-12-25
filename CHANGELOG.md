@@ -55,3 +55,25 @@ Single lines end with `# [TAG] ADDED` or `# [TAG] CHANGED (was: ...)`.
 
 ## Day 1 and Day 2 files with NO change
 `api/__init__.py`, `api/prompts/__init__.py`, `eval/benchmark_hw.py`, and the Day 2 metric/judge/summary code in `eval/run_eval.py`.
+
+## Day 5
+Search for `[DAY5` to find every change. Tags: `[DAY5-VOICE]`, `[DAY5-DOCS]`, `[DAY5-RAG]`,
+`[DAY5-FLOW]`, `[DAY5-TRACE]`, `[DAY5-PARALLEL]`, `[DAY5-FIX]`, `[DAY5-TEST]`.
+
+| File | New or changed | What |
+| --- | --- | --- |
+| `api/voice.py` | new | speech to text (Groq Whisper or local), text to speech (gTTS) |
+| `api/documents.py` | new | loaders for documents and images |
+| `rag/docs.py` | new | vector store and retriever for uploaded files |
+| `api/doc_qa.py` | new | retrieve, translate, explain |
+| `sandbox/tracer.py`, `trace_child.py` | new | real `sys.settrace` execution trace |
+| `api/code_graph.py` | new | flowchart from the syntax tree, current line highlighted |
+| `eval/test_day5.py` | new | offline test |
+| `sandbox/runner.py` | changed | `trace` option |
+| `api/prompts/templates.py` | changed | automatic diagram rule; document, translation and speech prompts |
+| `api/diagram.py` | changed | `split_visual()` |
+| `api/pipeline.py` | changed | `complete()`, `visual` option, 3072 max tokens |
+| `api/main.py` | changed | parallel sandbox + RAG; new routes |
+| `app/ui.py` | changed | three tabs, microphone, read aloud; flowchart button removed |
+| `rag/retrieve.py` | changed | builds the glossary index if missing |
+| `requirements.txt`, `.env.example`, `.gitignore` | changed | Day 5 settings |

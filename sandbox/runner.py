@@ -125,7 +125,8 @@ def _result(status: str, **extra) -> dict:
 
 
 def run_python(code: str, stdin_text: str = "", timeout_s: float = TIMEOUT_S,
-               memory_mb: int = MEMORY_LIMIT_MB, use_rlimit: bool = True) -> dict:
+               memory_mb: int = MEMORY_LIMIT_MB, use_rlimit: bool = True,
+               trace: bool = False) -> dict:   # [DAY5-TRACE] ADDED parameter
     """Run Python source safely. Always returns a dict (never raises)."""
     t0 = time.perf_counter()
     code = code.replace("\r\n", "\n")
@@ -146,6 +147,10 @@ def run_python(code: str, stdin_text: str = "", timeout_s: float = TIMEOUT_S,
         script = os.path.join(tmpdir, "main.py")
         with open(script, "w", encoding="utf-8") as f:
             f.write(code)
+        if trace:                                             # [DAY5-TRACE] ADDED: run the tracer around the code
+            os.replace(script, os.path.join(tmpdir, "student.py"))
+            shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trace_child.py"), script)
+        out_limit = 1024 * 1024 if trace else MAX_OUTPUT_BYTES   # [DAY5-TRACE] traces are larger than output
 
         kwargs: dict = {}
         if os.name == "posix":
@@ -161,7 +166,7 @@ def run_python(code: str, stdin_text: str = "", timeout_s: float = TIMEOUT_S,
             cwd=tmpdir, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, **kwargs)
 
-        out_cap, err_cap = _Capture(MAX_OUTPUT_BYTES), _Capture(MAX_OUTPUT_BYTES // 4)
+        out_cap, err_cap = _Capture(out_limit), _Capture(MAX_OUTPUT_BYTES // 4)
         threads = [threading.Thread(target=_pump, args=(proc.stdout, out_cap), daemon=True),
                    threading.Thread(target=_pump, args=(proc.stderr, err_cap), daemon=True)]
         for t in threads:

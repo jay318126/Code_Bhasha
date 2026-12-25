@@ -10,6 +10,7 @@ Quick test:  python rag/retrieve.py --file my_code.py --lang Tamil
 import argparse
 import ast
 import json
+import os                                            # [DAY5-FIX]
 import re
 import sys
 from pathlib import Path
@@ -31,7 +32,8 @@ def _load() -> dict:
     if _state:
         return _state
     if not (INDEX_DIR / "meta.json").exists():
-        raise FileNotFoundError("RAG index not built. Run:  python rag/build_index.py")
+        from rag import build_index                      # [DAY5-FIX] CHANGED (was: raise error)
+        build_index.main(["--backend", os.getenv("EMBED_BACKEND", "auto")])
     meta = json.loads((INDEX_DIR / "meta.json").read_text(encoding="utf-8"))
     _state.update(meta=meta,
                   docs=json.loads((INDEX_DIR / "docs.json").read_text(encoding="utf-8")),

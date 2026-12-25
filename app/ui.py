@@ -1,11 +1,18 @@
 """Streamlit front end. Run from the project root:  streamlit run app/ui.py
-Tags: [DAY1] original, [DAY3-SBX] sandbox, [DAY3-FLOW] flowchart, [DAY3-VOICE-PREP] voice prep, [DAY4-RAG] retrieval."""
+Tags: [DAY1] original, [DAY3-SBX] sandbox, [DAY3-FLOW] flowchart, [DAY3-VOICE-PREP] voice prep, [DAY4-RAG] retrieval,
+[DAY5] voice, documents, automatic flowchart, execution visualiser."""
 import base64
 import json
 import os
+import sys
+from pathlib import Path
 
 import requests
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))       # [DAY5] so the UI can import api/
+from api.code_graph import code_flowchart                            # [DAY5-TRACE]
+from api.diagram import split_visual                                 # [DAY5-FLOW]
 
 API_URL = os.getenv("CODEBASHA_API", "http://localhost:8000")
 
@@ -36,14 +43,69 @@ with st.sidebar:
     except requests.RequestException:
         st.error("API not running (start uvicorn)")
 
-code = st.text_area("Paste your code", value=SAMPLE, height=300)
-stdin_text = st.text_area("Program input (only if your code uses input())", height=68)   # [DAY3-SBX] ADDED
-question = st.text_input("Optional question (e.g. why is the loop starting at 1?)",
-                         key="question")      # [DAY3-VOICE-PREP] CHANGED (added key= so speech-to-text can fill this box later)
+# >>> [DAY5] ADDED (start): shared helpers
+def call(method, path, **kw):                                        # [DAY5] API call with a readable error
+    try:
+        r = requests.request(method, f"{API_URL}{path}", timeout=(5, 300), **kw)
+        if r.ok:
+            return r
+        st.error(r.json().get("detail", r.text))
+    except (requests.RequestException, ValueError) as e:
+        st.error(f"Could not reach the API: {e}")
+    return None
 
-col_a, col_b = st.columns(2)                                                         # [DAY3-FLOW] ADDED (two buttons side by side)
-explain_clicked = col_a.button("Explain", type="primary", disabled=not code.strip())  # [DAY3-FLOW] CHANGED (was st.button)
-flow_clicked = col_b.button("🖼️ Show flowchart", disabled=not code.strip())          # [DAY3-FLOW] ADDED
+
+def question_box(label, key):                                        # [DAY5-VOICE] type it or say it
+    audio = st.audio_input("🎤 Or speak your question", key=f"{key}_mic")
+    if audio and st.session_state.get(f"{key}_audio") != audio.file_id:
+        st.session_state[f"{key}_audio"] = audio.file_id
+        r = call("post", "/transcribe", files={"file": ("q.wav", audio.getvalue())},
+                 data={"spoken_language": spoken})
+        if r:
+            st.session_state[key] = r.json()["text"]
+    return st.text_input(label, key=key)
+
+
+def read_aloud(text, key):                                           # [DAY5-VOICE]
+    if st.button("🔊 Read aloud", key=key):
+        with st.spinner("Preparing audio..."):
+            r = call("post", "/speak", json={"text": text, "spoken_language": spoken})
+        if r:
+            st.audio(r.content, format="audio/mp3", autoplay=True)
+
+
+def show_diagram(dot, key):                                          # [DAY5-FLOW] appears by itself
+    if dot:
+        st.graphviz_chart(dot, width="stretch")
+        st.download_button("Download flowchart (.gv)", dot, file_name="flowchart.gv", key=key)
+
+
+def hide_diagram(stream, full):                                      # [DAY5-FLOW] keep the JSON off the screen
+    shown = 0
+    for piece in stream:
+        full.append(piece)
+        text = "".join(full)
+        end = text.find("<diagram>")
+        if end < 0:
+            end = max(shown, len(text) - len("<diagram>"))
+        if end > shown:
+            yield text[shown:end]
+            shown = end
+    text = "".join(full)
+    if "<diagram>" not in text and len(text) > shown:
+        yield text[shown:]
+# <<< [DAY5] ADDED (end)
+
+
+explain_tab, docs_tab, trace_tab = st.tabs(["💻 Explain code", "📄 Ask my documents",        # [DAY5] ADDED
+                                            "🔍 Execution visualiser"])
+with explain_tab:
+    code = st.text_area("Paste your code", value=SAMPLE, height=300)
+    stdin_text = st.text_area("Program input (only if your code uses input())", height=68)   # [DAY3-SBX] ADDED
+    question = question_box("Optional question (e.g. why is the loop starting at 1?)",
+                            "question")                              # [DAY3-VOICE-PREP][DAY5-VOICE] CHANGED
+    explain_clicked = st.button("Explain", type="primary", disabled=not code.strip())  # [DAY5-FLOW] CHANGED (flowchart button removed)
+    result_area = st.container()
 
 
 def open_stream(payload):
@@ -93,50 +155,97 @@ def show_rag(hits):
 # <<< [DAY4-RAG] ADDED (end)
 
 
-def show_results():                                         # [DAY3-FLOW] ADDED (re-draws saved results after any button click)
+def show_results():                                          # [DAY3-FLOW] ADDED (re-draws saved results)
     if st.session_state.get("last_sandbox"):
         show_sandbox(st.session_state["last_sandbox"])
     if st.session_state.get("last_rag"):
         show_rag(st.session_state["last_rag"])
     if st.session_state.get("last_explanation"):
         st.markdown(st.session_state["last_explanation"])
+        show_diagram(st.session_state.get("last_dot"), "code_gv")        # [DAY5-FLOW]
+        read_aloud(st.session_state["last_explanation"], "code_tts")     # [DAY5-VOICE]
 
 
-if explain_clicked:
-    payload = {"code": code, "code_language": code_lang, "spoken_language": spoken, "level": level,
-               "question": question,
-               "run_code": run_code, "stdin_text": stdin_text,      # [DAY3-SBX] ADDED fields
-               "use_rag": use_rag}                                  # [DAY4-RAG] ADDED field
-    try:
-        r = open_stream(payload)
-        sb, rag_hits = read_header(r, "X-Sandbox"), read_header(r, "X-RAG")   # [DAY3-SBX][DAY4-RAG] ADDED
-        st.session_state["last_sandbox"], st.session_state["last_rag"] = sb, rag_hits
-        if sb:
-            show_sandbox(sb)
-        elif run_code and code_lang != "python":
-            st.info("The sandbox runs Python only, so Java/C++ are explained without running them.")
-        if rag_hits:
-            show_rag(rag_hits)
-        text = st.write_stream(chunks(r))
-        st.session_state["last_explanation"] = text          # [DAY3-VOICE-PREP] ADDED (text-to-speech will read this later)
-    except requests.RequestException as e:
-        st.error(f"Could not reach the API: {e}")
-else:
-    show_results()                                          # [DAY3-FLOW] ADDED
-
-# >>> [DAY3-FLOW] ADDED (start)
-if flow_clicked:
-    with st.spinner("Drawing the flowchart..."):
+with result_area:                                                    # [DAY5] CHANGED (results stay in the first tab)
+    if explain_clicked:
+        payload = {"code": code, "code_language": code_lang, "spoken_language": spoken, "level": level,
+                   "question": question,
+                   "run_code": run_code, "stdin_text": stdin_text,      # [DAY3-SBX] ADDED fields
+                   "use_rag": use_rag}                                  # [DAY4-RAG] ADDED field
+        for old in ("last_sandbox", "last_rag", "last_explanation", "last_dot"):   # [DAY5] clear old results
+            st.session_state.pop(old, None)
+        live = st.empty()
         try:
-            resp = requests.post(f"{API_URL}/flowchart", timeout=180,
-                                 json={"code": code, "code_language": code_lang, "spoken_language": spoken}).json()
-            st.session_state["flow_dot"] = resp.get("dot") if resp.get("ok") else None
-            if not resp.get("ok"):
-                st.error(resp.get("error", "Flowchart failed"))
-        except (requests.RequestException, ValueError) as e:
+            with live.container():
+                r = open_stream(payload)
+                st.session_state["last_sandbox"] = read_header(r, "X-Sandbox")     # [DAY3-SBX]
+                st.session_state["last_rag"] = read_header(r, "X-RAG")             # [DAY4-RAG]
+                full = []
+                st.write_stream(hide_diagram(chunks(r), full))                     # [DAY5-FLOW]
+            text, dot = split_visual("".join(full))                                # [DAY5-FLOW]
+            st.session_state["last_explanation"], st.session_state["last_dot"] = text, dot
+        except requests.RequestException as e:
             st.error(f"Could not reach the API: {e}")
-if st.session_state.get("flow_dot"):
-    st.subheader("🖼️ Code flow")
-    st.graphviz_chart(st.session_state["flow_dot"], use_container_width=True)
-    st.download_button("Download flowchart (.gv)", st.session_state["flow_dot"], file_name="flowchart.gv")
-# <<< [DAY3-FLOW] ADDED (end)
+        live.empty()
+        if run_code and code_lang != "python":
+            st.info("The sandbox runs Python only, so Java/C++ are explained without running them.")
+    show_results()
+
+# >>> [DAY5-DOCS][DAY5-RAG] ADDED (start)
+with docs_tab:
+    files = st.file_uploader("PDF, Word, Excel, PowerPoint, images, JSON, HTML, CSV, text, zip",
+                             accept_multiple_files=True)
+    if st.button("Add to my library", disabled=not files):
+        for f in files:
+            with st.spinner(f"Reading {f.name}..."):
+                r = call("post", "/documents", files={"file": (f.name, f.getvalue())})
+            if r:
+                st.success(f"{f.name}: stored {r.json()['chunks']} parts")
+    if st.button("Clear library"):
+        call("delete", "/documents")
+    stored = call("get", "/documents")
+    if stored and stored.json():
+        st.caption("In your library: " + ", ".join(stored.json()))
+    doc_question = question_box("Ask about your documents", "doc_question")
+    if st.button("Ask", disabled=not doc_question):
+        with st.spinner("Searching and explaining..."):
+            r = call("post", "/ask", json={"question": doc_question, "spoken_language": spoken, "level": level})
+        if r:
+            st.session_state["doc_answer"] = r.json()
+    ans = st.session_state.get("doc_answer")
+    if ans:
+        st.markdown(ans["answer"])
+        show_diagram(ans["dot"], "doc_gv")                           # [DAY5-FLOW]
+        read_aloud(ans["answer"], "doc_tts")                         # [DAY5-VOICE]
+        with st.expander("Retrieved passage: " + ", ".join(ans["sources"])):
+            st.text(ans["passage"])
+# <<< [DAY5-DOCS][DAY5-RAG] ADDED (end)
+
+# >>> [DAY5-TRACE] ADDED (start)
+with trace_tab:
+    st.caption("Uses the Python code and input from the first tab. Values come from Python itself, not the AI.")
+    if st.button("Run step by step", disabled=code_lang != "python" or not code.strip()):
+        r = call("post", "/trace", json={"code": code, "stdin_text": stdin_text})
+        if r:
+            st.session_state["trace"] = (code, r.json())
+            st.session_state.pop("trace_step", None)
+    if "trace" in st.session_state:
+        source, result = st.session_state["trace"]
+        steps, line = result["steps"], None
+        if result["error"]:
+            st.error(result["error"])
+        if steps:
+            i = st.slider("Step", 1, len(steps), key="trace_step") - 1 if len(steps) > 1 else 0
+            step = steps[i]
+            line = step["line"]
+            verb = "Returning at" if step["event"] == "return" else "About to run"
+            st.write(f"{verb} line {line} in `{step['func']}`")
+            before = next((s["vars"] for s in reversed(steps[:i]) if s["func"] == step["func"]), {})
+            st.table([{"variable": k, "value": v, "changed": "●" if before.get(k) != v else ""}
+                      for k, v in step["vars"].items()])
+            st.code(result["output"][:step["out"]] or "(nothing printed yet)", language="text")
+        try:
+            st.graphviz_chart(code_flowchart(source, line), width="stretch")
+        except SyntaxError:
+            pass
+# <<< [DAY5-TRACE] ADDED (end)

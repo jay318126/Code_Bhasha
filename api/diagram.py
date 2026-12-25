@@ -105,3 +105,11 @@ def generate_flowchart(code: str, code_language: str, spoken_language: str, note
                                {"role": "user", "content": "That was not usable. Return ONLY the JSON object, "
                                                            "starting with { and ending with }."}]
     return {"ok": False, "error": f"Could not build a flowchart ({reason}). Try again."}
+
+
+def split_visual(text: str):                                  # [DAY5-FLOW] ADDED: (explanation, dot or None)
+    """Cut the optional <diagram> block out of a reply and validate it with json_to_dot()."""
+    clean, _, block = text.partition("<diagram>")
+    spec = extract_json(block) if block else None
+    dot = json_to_dot(spec)[0] if spec else None
+    return clean.strip(), dot

@@ -100,7 +100,7 @@ def _stream_groq(messages: list[dict], model: str | None = None,
     model = model or GROQ_MODEL
     payload = {"model": model, "messages": messages, "stream": True,
                "temperature": 0.5 if temperature is None else temperature,   # [DAY3-FLOW] CHANGED (was: "temperature": 0.5)
-               "max_completion_tokens": 2048}
+               "max_completion_tokens": 3072}      # [DAY5-FLOW] CHANGED (was: 2048; room for the diagram)
     if GROQ_REASONING and model.startswith("qwen/"):   # other models reject this parameter
         payload["reasoning_effort"] = GROQ_REASONING
     stripper = ThinkStripper()
@@ -185,6 +185,13 @@ def list_models() -> list[str]:
     return sorted(m["name"] for m in r.json().get("models", []))
 
 
+def complete(messages: list, model: str | None = None) -> str:          # [DAY5] ADDED: whole reply, not a stream
+    text = "".join(stream_chat(messages, model=model, temperature=0.3))
+    if "[ERROR]" in text:
+        raise RuntimeError(text[text.index("[ERROR]"):])
+    return text.strip()
+
+
 # >>> [DAY3-SBX] ADDED (start)
 def format_execution(r: dict) -> str:
     """Turn a sandbox result into the text block that is injected into the prompt."""
@@ -228,6 +235,8 @@ def rag_context(code: str, code_language: str, spoken_language: str, question: s
 def stream_explanation(code: str, code_language: str, spoken_language: str,
                        level: str = "beginner", question: str = "", notes: str = "",
                        execution: str = "",          # [DAY3-SBX] ADDED parameter
-                       context: str = "") -> Iterator[str]:     # [DAY4-RAG] ADDED parameter
+                       context: str = "",                       # [DAY4-RAG] ADDED parameter
+                       visual: bool = False) -> Iterator[str]:  # [DAY5-FLOW] ADDED parameter
     return stream_chat(build_messages(code, code_language, spoken_language, level, question, notes,
-                                      execution=execution, context=context))   # [DAY3-SBX][DAY4-RAG] CHANGED (passes both)
+                                      execution=execution, context=context,    # [DAY3-SBX][DAY4-RAG] CHANGED (passes both)
+                                      visual=visual))                          # [DAY5-FLOW]
